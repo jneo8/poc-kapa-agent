@@ -1,0 +1,24 @@
+[project]
+name = "kapa-agent"
+version = "0.1.0"
+description = "Local chatbot POC: an OpenAI Agents SDK agent that uses kapa.ai as a knowledge tool"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "httpx>=0.28.1",
+    "litellm>=1.80.0,!=1.82.7,!=1.82.8",
+    "openai-agents>=0.6.0",
+    "pydantic>=2.0",
+    "python-dotenv>=1.0.1",
+    "rich>=14.2.0",
+]
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project.scripts]
+kapa-agent = "kapa_agent.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["kapa_agent*"]
